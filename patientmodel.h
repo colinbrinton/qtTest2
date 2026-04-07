@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
+#include "patientdata.h"
 
 class PatientModel : public QObject
 {
@@ -30,6 +31,9 @@ public:
     Q_INVOKABLE void save();
     Q_INVOKABLE void clear();
 
+    PatientData &data();
+    const PatientData &data() const;
+
 signals:
     void firstNameChanged();
     void lastNameChanged();
@@ -37,9 +41,7 @@ signals:
     void saved();
 
 private:
-    QString m_firstName;
-    QString m_lastName;
-    QString m_dateOfBirth;
+    PatientData m_data;
 };
 
 #endif // PATIENTMODEL_H

@@ -7,7 +7,7 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Quick)
 
-qt_add_executable(qtTest2 main.cpp patientmodel.h patientmodel.cpp)
+qt_add_executable(qtTest2 main.cpp patientdata.h patientmodel.h patientmodel.cpp)
 
 qt_add_qml_module(qtTest2
     URI qtTest2

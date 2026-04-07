@@ -8,39 +8,39 @@ PatientModel::PatientModel(QObject *parent)
 
 QString PatientModel::firstName() const
 {
-    return m_firstName;
+    return QString::fromStdString(m_data.firstName());
 }
 
 void PatientModel::setFirstName(const QString &value)
 {
-    if (m_firstName != value) {
-        m_firstName = value;
+    if (firstName() != value) {
+        m_data.setFirstName(value.toStdString());
         emit firstNameChanged();
     }
 }
 
 QString PatientModel::lastName() const
 {
-    return m_lastName;
+    return QString::fromStdString(m_data.lastName());
 }
 
 void PatientModel::setLastName(const QString &value)
 {
-    if (m_lastName != value) {
-        m_lastName = value;
+    if (lastName() != value) {
+        m_data.setLastName(value.toStdString());
         emit lastNameChanged();
     }
 }
 
 QString PatientModel::dateOfBirth() const
 {
-    return m_dateOfBirth;
+    return QString::fromStdString(m_data.dateOfBirth());
 }
 
 void PatientModel::setDateOfBirth(const QString &value)
 {
-    if (m_dateOfBirth != value) {
-        m_dateOfBirth = value;
+    if (dateOfBirth() != value) {
+        m_data.setDateOfBirth(value.toStdString());
         emit dateOfBirthChanged();
     }
 }
@@ -48,8 +48,8 @@ void PatientModel::setDateOfBirth(const QString &value)
 void PatientModel::save()
 {
     qDebug() << "Patient saved:"
-             << "Name:" << m_firstName << m_lastName
-             << "DOB:" << m_dateOfBirth;
+             << "Name:" << firstName() << lastName()
+             << "DOB:" << dateOfBirth();
     emit saved();
 }
 
@@ -58,4 +58,14 @@ void PatientModel::clear()
     setFirstName(QString());
     setLastName(QString());
     setDateOfBirth(QString());
+}
+
+PatientData &PatientModel::data()
+{
+    return m_data;
+}
+
+const PatientData &PatientModel::data() const
+{
+    return m_data;
 }
